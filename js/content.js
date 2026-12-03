@@ -288,14 +288,12 @@ function renderBrandPartners(items) {
   });
 }
 
-export function initContent(site, rates, collaborations) {
+export function initContent(site) {
   applySeo(site?.seo);
   mountImage(document.getElementById("about-frame"), site?.portrait, "eager");
 
   renderBrandPartners(site?.completedCollaborations);
 
-  renderRates(rates);
-  renderCollaborations(collaborations);
   renderAudience(site?.audience);
   renderInsightsPeriod(site?.insightsPeriod);
   renderFeaturedReels(site?.featuredReels);
@@ -306,8 +304,6 @@ export function initContent(site, rates, collaborations) {
   [
     document.getElementById("about-frame"),
     document.getElementById("brand-partners"),
-    document.getElementById("rate-groups"),
-    document.getElementById("collab-groups"),
     document.getElementById("featured-reels"),
   ].forEach((node) => {
     if (node) arm(node);

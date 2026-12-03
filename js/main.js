@@ -40,9 +40,9 @@ function loadJson(url) {
   });
 }
 
-Promise.all([loadJson("data/site.json"), loadJson("data/rates.json"), loadJson("data/collaborations.json")])
-  .then(([site, rates, collaborations]) => {
-    initContent(site, rates, collaborations);
+loadJson("data/site.json")
+  .then((site) => {
+    initContent(site);
     initAudienceCounters();
   })
   .catch(() => {

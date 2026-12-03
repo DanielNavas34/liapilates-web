@@ -424,6 +424,23 @@ html:not(.js) .about__typed-caret {
   padding-bottom: 0;
 }
 
+.collab-letter {
+  display: grid;
+  gap: 1rem;
+  max-width: var(--measure);
+}
+
+.collab-letter p {
+  margin: 0;
+}
+
+.collab-letter__sign-off {
+  margin-top: 0.35rem;
+  font-family: var(--serif);
+  font-style: italic;
+  letter-spacing: -0.02em;
+}
+
 .ink-band {
   margin-top: clamp(2.6rem, 6vw, 4.5rem);
   padding-block: clamp(2.8rem, 7vw, 5rem);
