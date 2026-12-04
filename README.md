@@ -1,6 +1,6 @@
-# liapilates
+# liapilates21
 
-Portfolio editorial y media kit de liapilates (@liapilates21). Es un sitio estático, en español, pensado para publicarse en GitHub Pages. No tiene backend, base de datos ni dependencias de ejecución.
+Portfolio editorial y media kit de liapilates21 (@liapilates21). Es un sitio estático, en español, pensado para publicarse en GitHub Pages. No tiene backend, base de datos ni dependencias de ejecución.
 
 La dirección visual se llama Edición: portada de revista, mucho papel, filetes finos y una frase de marca con protagonismo. Donde aún no hay una fotografía de Lia, la página muestra un marco con el rótulo «Fotografía pendiente». No se usan fotos de otras personas, ni marcas, tarifas o estadísticas inventadas.
 

@@ -1,13 +1,13 @@
 {
   "hero": {
     "src": "assets/images/lia-hero.webp",
-    "alt": "liapilates con vestido y chaqueta de punto marrón, cinturón con hebilla dorada y pañuelo satinado, posando ante un armario blanco.",
+    "alt": "liapilates21 con vestido y chaqueta de punto marrón, cinturón con hebilla dorada y pañuelo satinado, posando ante un armario blanco.",
     "width": 1016,
     "height": 1080
   },
   "portrait": {
     "src": "assets/images/lia-retrato.webp",
-    "alt": "liapilates posando de cuerpo entero con conjunto crudo de punto, gorra blanca y zapatillas, apoyada en un armario blanco.",
+    "alt": "liapilates21 posando de cuerpo entero con conjunto crudo de punto, gorra blanca y zapatillas, apoyada en un armario blanco.",
     "width": 1157,
     "height": 1360
   },
@@ -38,7 +38,7 @@
     }
   ],
   "audience": [
-    { "id": "followers", "label": "Seguidores", "value": "173 mil" },
+    { "id": "followers", "label": "Seguidores", "value": "202 mil" },
     { "id": "reach", "label": "Espectadores (reels)", "value": "758 mil" },
     { "id": "impressions", "label": "Visualizaciones de reels", "value": "1,8 mill." },
     { "id": "interactions", "label": "Interacciones en reels", "value": "49 mil me gusta · 636 comentarios · 5345 compartidos · 50 mil guardados" },
@@ -50,7 +50,7 @@
       "title": "Movilidad y fuerza en la cadera",
       "url": "https://www.instagram.com/reels/Dfhc8cgxGlI/",
       "cover": "assets/images/reel-01.webp",
-      "alt": "Carátula del reel de liapilates sobre movilidad y fuerza en la cadera.",
+      "alt": "Carátula del reel de liapilates21 sobre movilidad y fuerza en la cadera.",
       "width": 290,
       "height": 502
     },
