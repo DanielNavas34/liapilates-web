@@ -113,6 +113,12 @@ Todo está en `data/site.json`.
 
 Los textos fijos de portada, «Sobre mí» y las modalidades de colaboración están en `index.html`.
 
+### Datos legales (`data/legal.json`)
+
+Plantilla con titular, NIF, domicilio, dominio y versión de cookies. Completa los campos vacíos y copia los valores a `legal/aviso-legal.html` y `legal/privacidad.html` (o pide en el proyecto que se sincronicen). No inventes NIF ni domicilio.
+
+La versión del aviso de cookies (`cookies.policyVersion` y `COOKIE_POLICY_VERSION` en `js/cookies.js`) debe coincidir. Si subes la versión, las decisiones guardadas caducan y el aviso vuelve a mostrarse.
+
 ## Publicar en GitHub Pages
 
 1. Sustituye `https://PENDIENTE-DOMINIO/` por la URL real, con barra final si es la raíz, en `index.html`, `legal/aviso-legal.html`, `legal/privacidad.html`, `legal/cookies.html`, `robots.txt` y `sitemap.xml`.

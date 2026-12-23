@@ -1,5 +1,8 @@
 import { el } from "./safe.js";
 
+/** Sube este número si cambia la política de cookies o el uso de tecnologías. Invalida elecciones anteriores. */
+export const COOKIE_POLICY_VERSION = 1;
+
 const NAME = "lia_consent";
 const YEAR = 60 * 60 * 24 * 365;
 let started = false;
@@ -7,27 +10,40 @@ let banner = null;
 let panel = null;
 let lastFocus = null;
 
+function isLegalPath() {
+  return location.pathname.includes("/legal/");
+}
+
 function policyHref() {
   const path = location.pathname;
   if (path.endsWith("/cookies.html") || path.endsWith("cookies.html")) return "#detalle";
-  if (path.includes("/legal/")) return "cookies.html";
+  if (isLegalPath()) return "cookies.html";
   return "legal/cookies.html";
+}
+
+function privacyHref() {
+  if (isLegalPath()) return "privacidad.html";
+  return "legal/privacidad.html";
 }
 
 function readConsent() {
   const rows = document.cookie ? document.cookie.split("; ") : [];
   const row = rows.find((item) => item.startsWith(`${NAME}=`));
   if (!row) return null;
-  const match = /^1\.(accept|reject|custom)\.(\d{10,16})$/.exec(row.slice(NAME.length + 1));
+  const value = row.slice(NAME.length + 1);
+  const match = new RegExp(
+    `^v(${COOKIE_POLICY_VERSION})\\.(accept|reject|custom)\\.(\\d{10,16})$`
+  ).exec(value);
   if (!match) return null;
-  const time = Number(match[2]);
+  const time = Number(match[3]);
   if (time > Date.now() + 60000 || Date.now() - time > YEAR * 1000) return null;
-  return match[1];
+  return match[2];
 }
 
 function writeConsent(decision) {
   const secure = location.protocol === "https:" ? "; Secure" : "";
-  document.cookie = `${NAME}=1.${decision}.${Date.now()}; Max-Age=${YEAR}; Path=/; SameSite=Lax${secure}`;
+  const payload = `v${COOKIE_POLICY_VERSION}.${decision}.${Date.now()}`;
+  document.cookie = `${NAME}=${payload}; Max-Age=${YEAR}; Path=/; SameSite=Lax${secure}`;
 }
 
 function hideBanner() {
@@ -89,11 +105,15 @@ function buildBanner() {
   const text = el("p", "cookie-banner__text");
   const policy = el("a", "text-link", "Política de cookies");
   policy.href = policyHref();
+  const privacy = el("a", "text-link", "Política de privacidad");
+  privacy.href = privacyHref();
   text.append(
     document.createTextNode(
-      "Uso una sola cookie técnica para recordar tu elección. No hay analítica ni publicidad de terceros. Seguir leyendo no cuenta como aceptar. "
+      "Uso una sola cookie propia para recordar si aceptas, rechazas o guardas esta configuración. No instalo analítica ni publicidad de terceros. Seguir leyendo o cerrar este aviso no cuenta como aceptar. "
     ),
     policy,
+    document.createTextNode(" · "),
+    privacy,
     document.createTextNode(".")
   );
   const actions = el("div", "cookie-banner__actions");
@@ -123,9 +143,11 @@ function buildPanel() {
   const list = el("ul", "cookie-list");
   list.append(
     category(
-      "Técnicas",
-      "Siempre activa",
-      "lia_consent, propia. Recuerda la decisión, la versión del aviso y la fecha. No identifica a la persona ni mide visitas."
+      "Preferencias (cookie técnica)",
+      "Solo tras tu elección",
+      "lia_consent, propia. Recuerda si elegiste aceptar, rechazar o guardar, la versión del aviso (v" +
+        COOKIE_POLICY_VERSION +
+        ") y la fecha. No identifica a la persona ni mide visitas. No se escribe hasta que pulsas Rechazar, Aceptar o Guardar."
     ),
     category(
       "Análisis",
